@@ -2,105 +2,142 @@
 layout: default
 title: Home
 ---
-<div class="home-shell container">
-  <section class="intro-panel">
-    <div class="intro-status"><span class="status-dot"></span> Seoul · Robotics Research</div>
-    <h1>Junggeun Park</h1>
-    <p class="intro-role">Mobile Robotics / Navigation / Control</p>
-    <p class="intro-copy">I study how robotic systems perceive, plan, and move reliably in real environments — from motion models and control to ROS 2 implementation and experiments on real platforms.</p>
-    <div class="intro-links">
-      <a href="{{ '/research/' | relative_url }}">Research ↗</a>
-      <a href="{{ '/projects/' | relative_url }}">Systems ↗</a>
-      <a href="https://github.com/{{ site.author.github }}">GitHub ↗</a>
+<div class="home-v3">
+  <section class="opening-frame">
+    <div class="opening-meta">
+      <span>JUNGGEUN PARK</span>
+      <span>SEOUL / 2026</span>
+      <span>MOBILE ROBOTICS</span>
+    </div>
+    <div class="opening-statement">
+      <p class="micro-label">FIELD / ROBOTICS</p>
+      <h1>I work on robots<br>that need to move<br><em>in the real world.</em></h1>
+    </div>
+    <div class="opening-side">
+      <p>Navigation, motion planning, control, state estimation, and learning-based autonomous systems.</p>
+      <a href="#current-work">CURRENT WORK ↓</a>
+    </div>
+    <div class="opening-coordinate" aria-hidden="true">
+      <span>x</span><i></i><span>y</span><i></i><span>ψ</span>
     </div>
   </section>
 
-  <section class="now-board">
-    <div class="board-label">NOW / 2026</div>
-    <div class="now-grid">
-      <article class="now-item">
-        <span>01</span>
-        <div>
-          <p class="now-type">MAIN RESEARCH</p>
-          <h2>Stable initial motion for a dual steer-drive robot with passive casters</h2>
-          <p>Initial steering state, caster alignment, path feasibility, and reliable path execution.</p>
+  <section id="current-work" class="chapter current-work">
+    <aside class="chapter-rail">
+      <span>01</span>
+      <small>CURRENT QUESTION</small>
+    </aside>
+    <div class="chapter-body current-grid">
+      <div class="current-copy">
+        <p class="micro-label">MAIN RESEARCH / ACTIVE</p>
+        <h2>What makes the <em>first motion</em> of a mobile robot stable?</h2>
+        <p class="big-copy">I am studying initial path execution on a platform with two steer-drive modules and four passive casters — where steering state, caster alignment, direction, and timing can decide whether a planned path is actually executable.</p>
+        <div class="question-strip">
+          <span>INITIAL STATE</span>
+          <b>→</b>
+          <span>FEASIBLE MOTION</span>
+          <b>→</b>
+          <span>STABLE EXECUTION</span>
         </div>
-      </article>
-      <article class="now-item">
-        <span>02</span>
-        <div>
-          <p class="now-type">AI / AUTONOMOUS DRIVING</p>
-          <h2>Trajectory prediction for dynamic agents</h2>
-          <p>Motion forecasting with map context and long-horizon future trajectory prediction.</p>
-        </div>
-      </article>
-      <article class="now-item">
-        <span>03</span>
-        <div>
-          <p class="now-type">SYSTEM BUILDING</p>
-          <h2>ROS 2 navigation on real mobile robots</h2>
-          <p>LiDAR localization, mapping, Nav2, embedded control, and system integration.</p>
-        </div>
-      </article>
+      </div>
+
+      <figure class="platform-figure">
+        <figcaption>PLATFORM / TOP VIEW / CONCEPT</figcaption>
+        <svg viewBox="0 0 620 430" role="img" aria-label="Conceptual top view of a dual steer-drive mobile platform with four passive casters">
+          <g class="schematic-grid">
+            <path d="M40 85H580M40 215H580M40 345H580M110 35V395M310 35V395M510 35V395"/>
+          </g>
+          <g class="robot-body">
+            <rect x="145" y="80" width="330" height="270" rx="8"/>
+            <path d="M310 80V350"/>
+          </g>
+          <g class="caster"><circle cx="175" cy="115" r="18"/><path d="M175 115l25 -15"/></g>
+          <g class="caster"><circle cx="445" cy="115" r="18"/><path d="M445 115l-24 18"/></g>
+          <g class="caster"><circle cx="175" cy="315" r="18"/><path d="M175 315l-26 -9"/></g>
+          <g class="caster"><circle cx="445" cy="315" r="18"/><path d="M445 315l26 10"/></g>
+          <g class="drive-module front"><rect x="280" y="58" width="60" height="38" rx="4"/><path d="M310 96v45"/></g>
+          <g class="drive-module rear"><rect x="280" y="334" width="60" height="38" rx="4"/><path d="M310 289v45"/></g>
+          <path class="planned-path" d="M310 385 C310 320 365 305 370 250 C376 187 300 180 325 122 C348 70 420 72 505 55"/>
+          <circle class="path-start" cx="310" cy="385" r="6"/>
+          <circle class="path-goal" cx="505" cy="55" r="8"/>
+          <g class="figure-labels">
+            <text x="350" y="74">FRONT STEER-DRIVE</text>
+            <text x="350" y="364">REAR STEER-DRIVE</text>
+            <text x="95" y="108">PASSIVE CASTER</text>
+            <text x="424" y="250">REFERENCE PATH</text>
+          </g>
+        </svg>
+        <div class="figure-legend"><span>δ steering</span><span>φ caster</span><span>κ curvature</span><span>σ direction</span></div>
+      </figure>
     </div>
   </section>
 
-  <section class="system-map">
-    <div class="section-tag">HOW I WORK</div>
-    <h2>From equations to a robot that actually moves.</h2>
-    <div class="flow-track" aria-label="Research workflow">
-      <div class="flow-node"><strong>01</strong><span>Model</span><small>Kinematics · constraints</small></div>
-      <div class="flow-line"></div>
-      <div class="flow-node"><strong>02</strong><span>Plan</span><small>Path · prediction</small></div>
-      <div class="flow-line"></div>
-      <div class="flow-node"><strong>03</strong><span>Control</span><small>State · steering · motion</small></div>
-      <div class="flow-line"></div>
-      <div class="flow-node active"><strong>04</strong><span>Run</span><small>ROS 2 · real robot</small></div>
+  <section class="chapter method-chapter">
+    <aside class="chapter-rail"><span>02</span><small>WORKING METHOD</small></aside>
+    <div class="chapter-body">
+      <div class="method-title">
+        <p class="micro-label">THE LOOP</p>
+        <h2>Not just an algorithm.<br>A complete motion chain.</h2>
+      </div>
+      <ol class="motion-chain">
+        <li><span>01</span><strong>Model</strong><p>Kinematics, constraints, states, geometry.</p></li>
+        <li><span>02</span><strong>Plan</strong><p>Paths, trajectories, prediction, feasibility.</p></li>
+        <li><span>03</span><strong>Control</strong><p>Steering, velocity, estimation, compensation.</p></li>
+        <li><span>04</span><strong>Integrate</strong><p>ROS 2, LiDAR, CAN, navigation stack.</p></li>
+        <li><span>05</span><strong>Run</strong><p>Measure the real robot and learn what the model missed.</p></li>
+      </ol>
     </div>
-    <svg class="trajectory-signature" viewBox="0 0 1100 240" role="img" aria-label="Stylized robot trajectory">
-      <path class="traj-grid" d="M0 200H1100 M0 140H1100 M0 80H1100"/>
-      <path class="traj-main" d="M35 185 C180 185 205 90 350 112 S560 205 705 132 S875 50 1055 72"/>
-      <circle class="traj-start" cx="35" cy="185" r="7"/>
-      <circle class="traj-goal" cx="1055" cy="72" r="10"/>
-    </svg>
   </section>
 
-  <section class="selected-systems">
-    <div class="section-tag">SELECTED SYSTEMS</div>
-    <div class="system-entry">
-      <div class="system-index">A</div>
-      <div class="system-copy"><h2>Patient-transfer mobile platform</h2><p>Dual steer-drive modules, passive casters, constrained indoor navigation, and motion-control research.</p></div>
-      <div class="system-meta">NAVIGATION<br>CONTROL<br>ROS 2</div>
+  <section class="chapter work-index">
+    <aside class="chapter-rail"><span>03</span><small>WORK INDEX</small></aside>
+    <div class="chapter-body">
+      <div class="work-index-head">
+        <h2>Systems, experiments,<br>and research threads.</h2>
+        <a href="{{ '/projects/' | relative_url }}">OPEN FULL WORK INDEX ↗</a>
+      </div>
+      <div class="work-lines">
+        <a href="{{ '/projects/' | relative_url }}#patient-transfer">
+          <span class="work-year">2026—</span><strong>Patient-transfer mobile platform</strong><small>Navigation / Control / Casters</small><i>↗</i>
+        </a>
+        <a href="{{ '/projects/' | relative_url }}#prediction">
+          <span class="work-year">2026</span><strong>Autonomous-driving trajectory prediction</strong><small>AI / Motion Forecasting</small><i>↗</i>
+        </a>
+        <a href="{{ '/projects/' | relative_url }}#navigation-stack">
+          <span class="work-year">2026</span><strong>3D LiDAR navigation stack</strong><small>GLIM / FAST-LIO2 / Nav2</small><i>↗</i>
+        </a>
+        <a href="{{ '/projects/' | relative_url }}#robot-systems">
+          <span class="work-year">LAB</span><strong>Robot systems & embedded integration</strong><small>ROS / CAN / Sensors</small><i>↗</i>
+        </a>
+      </div>
     </div>
-    <div class="system-entry">
-      <div class="system-index">B</div>
-      <div class="system-copy"><h2>Autonomous driving AI challenge</h2><p>Future trajectory prediction using agent history and HD-map context.</p></div>
-      <div class="system-meta">PREDICTION<br>DEEP LEARNING<br>3090</div>
-    </div>
-    <div class="system-entry">
-      <div class="system-index">C</div>
-      <div class="system-copy"><h2>Mobile robot navigation stack</h2><p>3D LiDAR mapping, localization, occupancy-map generation, and Nav2 integration.</p></div>
-      <div class="system-meta">LIDAR<br>SLAM<br>NAV2</div>
-    </div>
-    <a class="underlined-link" href="{{ '/projects/' | relative_url }}">Open project archive →</a>
   </section>
 
-  <section class="field-notes">
-    <div class="notes-intro">
-      <div class="section-tag">FIELD NOTES</div>
-      <h2>Things worth writing down while building robots.</h2>
-      <p>Implementation records, paper notes, experiments, failures, and ideas that may become research later.</p>
-      <a class="underlined-link" href="{{ '/notes/' | relative_url }}">All notes →</a>
+  <section class="chapter notebook-preview">
+    <aside class="chapter-rail"><span>04</span><small>NOTEBOOK</small></aside>
+    <div class="chapter-body notebook-grid">
+      <div>
+        <p class="micro-label">FIELD NOTES</p>
+        <h2>Things I want to remember<br>after the experiment ends.</h2>
+        <p>Implementation logs, paper readings, failed assumptions, useful commands, and research ideas.</p>
+        <a class="plain-link" href="{{ '/notes/' | relative_url }}">OPEN NOTEBOOK ↗</a>
+      </div>
+      <div class="note-ledger">
+        {% assign recent_posts = site.posts | slice: 0, 5 %}
+        {% for post in recent_posts %}
+        <a href="{{ post.url | relative_url }}"><time>{{ post.date | date: "%m.%d" }}</time><span>{{ post.category | upcase }}</span><strong>{{ post.title }}</strong></a>
+        {% endfor %}
+      </div>
     </div>
-    <div class="home-note-list">
-      {% assign recent_posts = site.posts | slice: 0, 4 %}
-      {% for post in recent_posts %}
-      <a class="home-note" href="{{ post.url | relative_url }}">
-        <span>{{ post.date | date: "%y.%m.%d" }}</span>
-        <div><small>{{ post.category | default: 'Note' }}</small><h3>{{ post.title }}</h3></div>
-        <b>↗</b>
-      </a>
-      {% endfor %}
+  </section>
+
+  <section class="closing-frame">
+    <p class="micro-label">PERSONAL RESEARCH SPACE</p>
+    <h2>The site will change<br>as the robots do.</h2>
+    <div>
+      <a href="{{ '/about/' | relative_url }}">ME ↗</a>
+      <a href="{{ '/projects/' | relative_url }}">WORK ↗</a>
+      <a href="{{ '/cv/' | relative_url }}">CV ↗</a>
     </div>
   </section>
 </div>

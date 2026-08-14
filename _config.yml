@@ -1,32 +1,35 @@
 title: Junggeun Park
-description: Robotics · Navigation · Control · AI
+description: Mobile robotics, navigation, control, and autonomous systems.
 url: "https://jk2001-king.github.io"
 baseurl: ""
 lang: en
 timezone: Asia/Seoul
 
-# Edit these first.
 author:
   name: Junggeun Park
-  tagline: Robotics · Navigation · Control · AI
-  intro: Building intelligent robotic systems for real-world environments.
+  initials: JGP
+  tagline: Mobile Robotics · Navigation · Control
+  intro: Researching robotic systems that have to move reliably in the real world.
   email: ""
   github: jk2001-king
   linkedin: ""
   scholar: ""
 
 navigation:
-  - title: About
+  - title: Me
+    code: "01"
     url: /about/
-  - title: Research
-    url: /research/
-  - title: Publications
-    url: /publications/
-  - title: Projects
+  - title: Work
+    code: "02"
     url: /projects/
-  - title: Notes
+  - title: Papers
+    code: "03"
+    url: /publications/
+  - title: Notebook
+    code: "04"
     url: /notes/
   - title: CV
+    code: "05"
     url: /cv/
 
 markdown: kramdown

@@ -1,21 +1,36 @@
-<header class="site-header">
-  <div class="container nav-wrap">
-    <a class="brand" href="{{ '/' | relative_url }}">
-      <span class="brand-mark">JP</span>
-      <span class="brand-copy"><strong>Junggeun Park</strong><small>Robotics Research</small></span>
+<header class="site-head">
+  <a class="site-id" href="{{ '/' | relative_url }}" aria-label="Home">
+    <span>{{ site.author.initials }}</span>
+    <small>ROB / 26</small>
+  </a>
+  <div class="head-actions">
+    <a class="head-github" href="https://github.com/{{ site.author.github }}">GITHUB ↗</a>
+    <button id="theme-toggle" class="text-control" type="button" aria-label="Toggle color theme">LIGHT / DARK</button>
+    <button id="index-toggle" class="index-toggle" type="button" aria-expanded="false" aria-controls="site-index">
+      <span>INDEX</span><b>+</b>
+    </button>
+  </div>
+</header>
+
+<div id="site-index" class="site-index" aria-hidden="true">
+  <div class="index-topline">
+    <span>JUNGGEUN PARK / PERSONAL RESEARCH SPACE</span>
+    <span>SEOUL · KST</span>
+  </div>
+  <nav class="index-nav" aria-label="Site index">
+    {% for item in site.navigation %}
+    <a href="{{ item.url | relative_url }}">
+      <span>{{ item.code }}</span>
+      <strong>{{ item.title }}</strong>
+      <i>↗</i>
     </a>
-    <nav class="desktop-nav" aria-label="Primary navigation">
-      {% for item in site.navigation %}
-        <a href="{{ item.url | relative_url }}" {% if page.url == item.url %}class="active"{% endif %}><span>0{{ forloop.index }}</span>{{ item.title }}</a>
-      {% endfor %}
-    </nav>
-    <div class="nav-actions">
-      <a class="github-mini" href="https://github.com/{{ site.author.github }}">GH ↗</a>
-      <button id="theme-toggle" class="icon-button" type="button" aria-label="Toggle dark mode" title="Toggle theme">◐</button>
-      <button id="menu-toggle" class="icon-button menu-button" type="button" aria-label="Open menu" aria-expanded="false">☰</button>
+    {% endfor %}
+  </nav>
+  <div class="index-foot">
+    <p>Mobile robotics, navigation, control, prediction, and the engineering between an idea and a moving robot.</p>
+    <div>
+      <a href="https://github.com/{{ site.author.github }}">GitHub ↗</a>
+      {% if site.author.email != "" %}<a href="mailto:{{ site.author.email }}">Email ↗</a>{% endif %}
     </div>
   </div>
-  <nav id="mobile-nav" class="mobile-nav container" aria-label="Mobile navigation">
-    {% for item in site.navigation %}<a href="{{ item.url | relative_url }}">{{ item.title }}</a>{% endfor %}
-  </nav>
-</header>
+</div>

@@ -1,11 +1,14 @@
-<footer class="site-footer">
-  <div class="container footer-grid">
-    <div><strong>Junggeun Park</strong><p>Robotics · Navigation · Control · Autonomous Systems</p></div>
-    <div class="footer-center">Seoul, Korea<br><span>Build → Test → Learn → Repeat</span></div>
-    <div class="footer-links">
-      {% if site.author.github != "" %}<a href="https://github.com/{{ site.author.github }}">GitHub ↗</a>{% endif %}
-      {% if site.author.linkedin != "" %}<a href="{{ site.author.linkedin }}">LinkedIn ↗</a>{% endif %}
-      {% if site.author.scholar != "" %}<a href="{{ site.author.scholar }}">Scholar ↗</a>{% endif %}
+<footer class="site-footer-v3">
+  <div class="footer-rule"></div>
+  <div class="footer-v3-grid">
+    <div>
+      <span class="micro-label">END / CONTINUE</span>
+      <strong>Junggeun Park</strong>
+    </div>
+    <p>Research notes and systems evolve as the work does.</p>
+    <div class="footer-v3-links">
+      <a href="{{ '/' | relative_url }}">Top ↑</a>
+      <a href="https://github.com/{{ site.author.github }}">GitHub ↗</a>
     </div>
   </div>
 </footer>
