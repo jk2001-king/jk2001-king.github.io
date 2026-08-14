@@ -1,8 +1,9 @@
 ---
 layout: default
 title: Home
+title_ko: 홈
 ---
-<div class="home-v3">
+<div class="home-v3 lang-en">
   <section class="opening-frame">
     <div class="opening-meta">
       <span>JUNGGEUN PARK</span>
@@ -138,6 +139,146 @@ title: Home
       <a href="{{ '/about/' | relative_url }}">ME ↗</a>
       <a href="{{ '/projects/' | relative_url }}">WORK ↗</a>
       <a href="{{ '/cv/' | relative_url }}">CV ↗</a>
+    </div>
+  </section>
+</div>
+
+<div class="home-v3 lang-ko">
+  <section class="opening-frame">
+    <div class="opening-meta">
+      <span>JUNGGEUN PARK</span>
+      <span>SEOUL / 2026</span>
+      <span>모바일 로보틱스</span>
+    </div>
+    <div class="opening-statement">
+      <p class="micro-label">FIELD / ROBOTICS</p>
+      <h1>현실에서<br>제대로 움직이는<br><em>로봇을 연구합니다.</em></h1>
+    </div>
+    <div class="opening-side">
+      <p>내비게이션, 모션 플래닝, 제어, 상태 추정, 그리고 학습 기반 자율 시스템을 다룹니다.</p>
+      <a href="#current-work-ko">현재 연구 ↓</a>
+    </div>
+    <div class="opening-coordinate" aria-hidden="true">
+      <span>x</span><i></i><span>y</span><i></i><span>ψ</span>
+    </div>
+  </section>
+
+  <section id="current-work-ko" class="chapter current-work">
+    <aside class="chapter-rail">
+      <span>01</span>
+      <small>현재의 질문</small>
+    </aside>
+    <div class="chapter-body current-grid">
+      <div class="current-copy">
+        <p class="micro-label">MAIN RESEARCH / ACTIVE</p>
+        <h2>모바일 로봇의 <em>첫 움직임</em>을 안정적으로 만드는 것은 무엇일까?</h2>
+        <p class="big-copy">두 개의 steer-drive 모듈과 네 개의 passive caster를 갖는 플랫폼에서 초기 경로 실행을 연구하고 있습니다. 조향 상태, caster 정렬, 주행 방향, 조향과 구동의 타이밍에 따라 계획된 경로의 시작 구간이 실제로 실행 가능한지가 달라질 수 있습니다.</p>
+        <div class="question-strip">
+          <span>초기 상태</span>
+          <b>→</b>
+          <span>실행 가능한 움직임</span>
+          <b>→</b>
+          <span>안정적인 경로 실행</span>
+        </div>
+      </div>
+
+      <figure class="platform-figure">
+        <figcaption>PLATFORM / TOP VIEW / CONCEPT</figcaption>
+        <svg viewBox="0 0 620 430" role="img" aria-label="두 개의 steer-drive 모듈과 네 개의 passive caster를 갖는 모바일 플랫폼 개념도">
+          <g class="schematic-grid">
+            <path d="M40 85H580M40 215H580M40 345H580M110 35V395M310 35V395M510 35V395"/>
+          </g>
+          <g class="robot-body">
+            <rect x="145" y="80" width="330" height="270" rx="8"/>
+            <path d="M310 80V350"/>
+          </g>
+          <g class="caster"><circle cx="175" cy="115" r="18"/><path d="M175 115l25 -15"/></g>
+          <g class="caster"><circle cx="445" cy="115" r="18"/><path d="M445 115l-24 18"/></g>
+          <g class="caster"><circle cx="175" cy="315" r="18"/><path d="M175 315l-26 -9"/></g>
+          <g class="caster"><circle cx="445" cy="315" r="18"/><path d="M445 315l26 10"/></g>
+          <g class="drive-module front"><rect x="280" y="58" width="60" height="38" rx="4"/><path d="M310 96v45"/></g>
+          <g class="drive-module rear"><rect x="280" y="334" width="60" height="38" rx="4"/><path d="M310 289v45"/></g>
+          <path class="planned-path" d="M310 385 C310 320 365 305 370 250 C376 187 300 180 325 122 C348 70 420 72 505 55"/>
+          <circle class="path-start" cx="310" cy="385" r="6"/>
+          <circle class="path-goal" cx="505" cy="55" r="8"/>
+          <g class="figure-labels">
+            <text x="350" y="74">FRONT STEER-DRIVE</text>
+            <text x="350" y="364">REAR STEER-DRIVE</text>
+            <text x="95" y="108">PASSIVE CASTER</text>
+            <text x="424" y="250">REFERENCE PATH</text>
+          </g>
+        </svg>
+        <div class="figure-legend"><span>δ 조향각</span><span>φ caster 각도</span><span>κ 곡률</span><span>σ 주행 방향</span></div>
+      </figure>
+    </div>
+  </section>
+
+  <section class="chapter method-chapter">
+    <aside class="chapter-rail"><span>02</span><small>연구 방식</small></aside>
+    <div class="chapter-body">
+      <div class="method-title">
+        <p class="micro-label">THE LOOP</p>
+        <h2>알고리즘 하나가 아니라,<br>움직임 전체의 연결을 봅니다.</h2>
+      </div>
+      <ol class="motion-chain">
+        <li><span>01</span><strong>Model</strong><p>기구학, 물리 제약, 상태, 플랫폼 형상.</p></li>
+        <li><span>02</span><strong>Plan</strong><p>경로, 궤적, 예측, 실행 가능성.</p></li>
+        <li><span>03</span><strong>Control</strong><p>조향, 속도, 상태 추정, 보상 제어.</p></li>
+        <li><span>04</span><strong>Integrate</strong><p>ROS 2, LiDAR, CAN, navigation stack 통합.</p></li>
+        <li><span>05</span><strong>Run</strong><p>실제 로봇을 움직이고 모델이 놓친 부분을 측정합니다.</p></li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="chapter work-index">
+    <aside class="chapter-rail"><span>03</span><small>작업 기록</small></aside>
+    <div class="chapter-body">
+      <div class="work-index-head">
+        <h2>시스템, 실험,<br>그리고 이어지는 연구 주제들.</h2>
+        <a href="{{ '/projects/' | relative_url }}">전체 작업 보기 ↗</a>
+      </div>
+      <div class="work-lines">
+        <a href="{{ '/projects/' | relative_url }}#patient-transfer">
+          <span class="work-year">2026—</span><strong>환자 이송 모바일 플랫폼</strong><small>Navigation / Control / Casters</small><i>↗</i>
+        </a>
+        <a href="{{ '/projects/' | relative_url }}#prediction">
+          <span class="work-year">2026</span><strong>자율주행 궤적 예측</strong><small>AI / Motion Forecasting</small><i>↗</i>
+        </a>
+        <a href="{{ '/projects/' | relative_url }}#navigation-stack">
+          <span class="work-year">2026</span><strong>3D LiDAR 기반 내비게이션 스택</strong><small>GLIM / FAST-LIO2 / Nav2</small><i>↗</i>
+        </a>
+        <a href="{{ '/projects/' | relative_url }}#robot-systems">
+          <span class="work-year">LAB</span><strong>로봇 시스템 및 임베디드 통합</strong><small>ROS / CAN / Sensors</small><i>↗</i>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <section class="chapter notebook-preview">
+    <aside class="chapter-rail"><span>04</span><small>연구 노트</small></aside>
+    <div class="chapter-body notebook-grid">
+      <div>
+        <p class="micro-label">FIELD NOTES</p>
+        <h2>실험이 끝난 뒤에도<br>남겨두고 싶은 것들.</h2>
+        <p>구현 기록, 논문 메모, 틀렸던 가정, 유용했던 명령어, 그리고 다음 연구 아이디어를 적습니다.</p>
+        <a class="plain-link" href="{{ '/notes/' | relative_url }}">연구 노트 열기 ↗</a>
+      </div>
+      <div class="note-ledger">
+        {% assign recent_posts = site.posts | slice: 0, 5 %}
+        {% for post in recent_posts %}
+        <a href="{{ post.url | relative_url }}"><time>{{ post.date | date: "%m.%d" }}</time><span>{{ post.category_ko | default: post.category }}</span><strong>{{ post.title_ko | default: post.title }}</strong></a>
+        {% endfor %}
+      </div>
+    </div>
+  </section>
+
+  <section class="closing-frame">
+    <p class="micro-label">PERSONAL RESEARCH SPACE</p>
+    <h2>로봇이 바뀌는 만큼<br>이 공간도 함께 바뀝니다.</h2>
+    <div>
+      <a href="{{ '/about/' | relative_url }}">소개 ↗</a>
+      <a href="{{ '/projects/' | relative_url }}">연구와 작업 ↗</a>
+      <a href="{{ '/cv/' | relative_url }}">이력 ↗</a>
     </div>
   </section>
 </div>

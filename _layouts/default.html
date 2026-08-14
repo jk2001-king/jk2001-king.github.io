@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="{{ site.lang | default: 'en' }}">
+<html lang="{{ site.lang | default: 'en' }}" data-lang="en">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -9,14 +9,17 @@
   <link rel="stylesheet" href="{{ '/assets/css/style.css' | relative_url }}">
   <script>
     (function () {
-      var saved = localStorage.getItem('theme');
-      if (saved === 'dark' || (!saved && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
+      var savedTheme = localStorage.getItem('theme');
+      var savedLang = localStorage.getItem('language') || 'en';
+      document.documentElement.dataset.lang = savedLang;
+      document.documentElement.lang = savedLang === 'ko' ? 'ko' : 'en';
+      if (savedTheme === 'dark' || (!savedTheme && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
         document.documentElement.dataset.theme = 'dark';
       }
     })();
   </script>
 </head>
-<body>
+<body data-title-en="{{ page.title | default: site.title | escape }}" data-title-ko="{{ page.title_ko | default: page.title | default: site.title | escape }}">
   {% include header.html %}
   <main>{{ content }}</main>
   {% include footer.html %}

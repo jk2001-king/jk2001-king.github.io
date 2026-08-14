@@ -5,10 +5,13 @@ layout: default
   <header class="page-v3-head">
     <div class="page-v3-index">{{ page.code | default: '—' }}</div>
     <div>
-      <p>{{ page.eyebrow | default: 'INDEX' }}</p>
-      <h1>{{ page.title }}</h1>
+      <p class="lang-en">{{ page.eyebrow | default: 'INDEX' }}</p>
+      <p class="lang-ko">{{ page.eyebrow_ko | default: page.eyebrow | default: '목록' }}</p>
+      <h1 class="lang-en">{{ page.title }}</h1>
+      <h1 class="lang-ko">{{ page.title_ko | default: page.title }}</h1>
     </div>
-    {% if page.description %}<p class="page-v3-description">{{ page.description }}</p>{% endif %}
+    {% if page.description %}<p class="page-v3-description lang-en">{{ page.description }}</p>{% endif %}
+    {% if page.description_ko %}<p class="page-v3-description lang-ko">{{ page.description_ko }}</p>{% endif %}
   </header>
   <div class="page-v3-body prose-v3">
     {{ content }}

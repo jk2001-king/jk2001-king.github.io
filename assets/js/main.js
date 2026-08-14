@@ -1,7 +1,22 @@
 const root = document.documentElement;
 const themeToggle = document.getElementById('theme-toggle');
+const languageToggle = document.getElementById('language-toggle');
 const indexToggle = document.getElementById('index-toggle');
 const siteIndex = document.getElementById('site-index');
+
+function applyLanguage(lang) {
+  const next = lang === 'ko' ? 'ko' : 'en';
+  root.dataset.lang = next;
+  root.lang = next;
+  localStorage.setItem('language', next);
+  if (document.body) {
+    const pageTitle = next === 'ko' ? document.body.dataset.titleKo : document.body.dataset.titleEn;
+    if (pageTitle) document.title = `${pageTitle} · Junggeun Park`;
+  }
+  if (languageToggle) {
+    languageToggle.setAttribute('aria-label', next === 'en' ? '한국어로 전환' : 'Switch to English');
+  }
+}
 
 function closeIndex() {
   if (!siteIndex || !indexToggle) return;
@@ -10,6 +25,14 @@ function closeIndex() {
   indexToggle.setAttribute('aria-expanded', 'false');
   indexToggle.querySelector('b').textContent = '+';
   document.body.classList.remove('index-open');
+}
+
+applyLanguage(root.dataset.lang || 'en');
+
+if (languageToggle) {
+  languageToggle.addEventListener('click', () => {
+    applyLanguage(root.dataset.lang === 'ko' ? 'en' : 'ko');
+  });
 }
 
 if (themeToggle) {

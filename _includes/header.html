@@ -5,29 +5,35 @@
   </a>
   <div class="head-actions">
     <a class="head-github" href="https://github.com/{{ site.author.github }}">GITHUB ↗</a>
-    <button id="theme-toggle" class="text-control" type="button" aria-label="Toggle color theme">LIGHT / DARK</button>
+    <button id="language-toggle" class="language-toggle" type="button" aria-label="Switch language">
+      <span class="choice-en">EN</span><span class="lang-divider">/</span><span class="choice-ko">한</span>
+    </button>
+    <button id="theme-toggle" class="text-control" type="button" aria-label="Toggle color theme"><span class="lang-en">LIGHT / DARK</span><span class="lang-ko">밝게 / 어둡게</span></button>
     <button id="index-toggle" class="index-toggle" type="button" aria-expanded="false" aria-controls="site-index">
-      <span>INDEX</span><b>+</b>
+      <span class="lang-en">INDEX</span><span class="lang-ko">목록</span><b>+</b>
     </button>
   </div>
 </header>
 
 <div id="site-index" class="site-index" aria-hidden="true">
   <div class="index-topline">
-    <span>JUNGGEUN PARK / PERSONAL RESEARCH SPACE</span>
+    <span class="lang-en">JUNGGEUN PARK / PERSONAL RESEARCH SPACE</span>
+    <span class="lang-ko">JUNGGEUN PARK / 개인 연구 공간</span>
     <span>SEOUL · KST</span>
   </div>
   <nav class="index-nav" aria-label="Site index">
     {% for item in site.navigation %}
     <a href="{{ item.url | relative_url }}">
       <span>{{ item.code }}</span>
-      <strong>{{ item.title }}</strong>
+      <strong class="lang-en">{{ item.title }}</strong>
+      <strong class="lang-ko">{{ item.title_ko | default: item.title }}</strong>
       <i>↗</i>
     </a>
     {% endfor %}
   </nav>
   <div class="index-foot">
-    <p>Mobile robotics, navigation, control, prediction, and the engineering between an idea and a moving robot.</p>
+    <p class="lang-en">Mobile robotics, navigation, control, prediction, and the engineering between an idea and a moving robot.</p>
+    <p class="lang-ko">모바일 로보틱스, 내비게이션, 제어, 예측, 그리고 아이디어가 실제로 움직이는 로봇이 되기까지의 엔지니어링.</p>
     <div>
       <a href="https://github.com/{{ site.author.github }}">GitHub ↗</a>
       {% if site.author.email != "" %}<a href="mailto:{{ site.author.email }}">Email ↗</a>{% endif %}

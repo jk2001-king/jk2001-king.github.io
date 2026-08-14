@@ -17,18 +17,23 @@ author:
 
 navigation:
   - title: Me
+    title_ko: 소개
     code: "01"
     url: /about/
   - title: Work
+    title_ko: 연구와 작업
     code: "02"
     url: /projects/
   - title: Papers
+    title_ko: 논문
     code: "03"
     url: /publications/
   - title: Notebook
+    title_ko: 연구 노트
     code: "04"
     url: /notes/
   - title: CV
+    title_ko: 이력
     code: "05"
     url: /cv/
 
