@@ -350,11 +350,22 @@ main { min-height: 70vh; }
   .footer-v3-grid { grid-template-columns: 1fr; gap: 18px; }
 }
 
-/* Language switching: hide only the inactive language so visible elements keep their native grid/flex display. */
+/* Bilingual behavior only — visual theme remains identical to V3. */
 html[data-lang="en"] .lang-ko { display: none !important; }
 html[data-lang="ko"] .lang-en { display: none !important; }
-.language-toggle { border: 0; background: transparent; color: var(--text); cursor: pointer; font: 800 9px/1 var(--mono); letter-spacing: .08em; padding: 10px 6px; white-space: nowrap; }
-.language-toggle .lang-divider { color: var(--muted); margin: 0 4px; }
-html[data-lang="en"] .language-toggle .choice-en, html[data-lang="ko"] .language-toggle .choice-ko { color: var(--signal); }
-html[data-lang="en"] .language-toggle .choice-ko, html[data-lang="ko"] .language-toggle .choice-en { color: var(--muted); }
-@media (max-width: 760px) { .language-toggle { display: inline-block; } }
+
+.language-toggle {
+  border: 0;
+  padding: 0;
+  background: transparent;
+  cursor: pointer;
+  font: 700 9px/1 var(--mono);
+  letter-spacing: .12em;
+  white-space: nowrap;
+  color: var(--muted);
+}
+.language-toggle .lang-divider { margin: 0 4px; color: var(--line); }
+html[data-lang="en"] .language-toggle .choice-en,
+html[data-lang="ko"] .language-toggle .choice-ko { color: var(--text); }
+html[data-lang="en"] .language-toggle .choice-ko,
+html[data-lang="ko"] .language-toggle .choice-en { color: var(--muted); }
