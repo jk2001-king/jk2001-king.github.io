@@ -1,0 +1,39 @@
+title: Junggeun Park
+description: Robotics · Navigation · Control · AI
+url: "https://jk2001-king.github.io"
+baseurl: ""
+lang: en
+timezone: Asia/Seoul
+
+# Edit these first.
+author:
+  name: Junggeun Park
+  tagline: Robotics · Navigation · Control · AI
+  intro: Building intelligent robotic systems for real-world environments.
+  email: ""
+  github: jk2001-king
+  linkedin: ""
+  scholar: ""
+
+navigation:
+  - title: About
+    url: /about/
+  - title: Research
+    url: /research/
+  - title: Publications
+    url: /publications/
+  - title: Projects
+    url: /projects/
+  - title: Notes
+    url: /notes/
+  - title: CV
+    url: /cv/
+
+markdown: kramdown
+permalink: /notes/:year/:month/:day/:title/
+
+exclude:
+  - Gemfile
+  - Gemfile.lock
+  - README.md
+  - vendor

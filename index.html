@@ -1,0 +1,94 @@
+---
+layout: default
+title: Home
+---
+<section class="hero container">
+  <div class="hero-copy">
+    <p class="eyebrow">Robotics · Navigation · Control · AI</p>
+    <h1>Engineering intelligent robots for <span>real-world environments.</span></h1>
+    <p class="hero-text">A personal research space for projects, publications, technical notes, and experiments.</p>
+    <div class="button-row">
+      <a class="button primary" href="{{ '/research/' | relative_url }}">Explore research</a>
+      <a class="button ghost" href="{{ '/about/' | relative_url }}">About me</a>
+    </div>
+  </div>
+  <div class="hero-mark" aria-hidden="true">
+    <div class="orbit orbit-a"></div>
+    <div class="orbit orbit-b"></div>
+    <div class="core">JP</div>
+  </div>
+</section>
+
+<section class="section container">
+  <div class="section-heading">
+    <div>
+      <p class="eyebrow">Selected fields</p>
+      <h2>Research interests</h2>
+    </div>
+    <a class="text-link" href="{{ '/research/' | relative_url }}">View all →</a>
+  </div>
+  <div class="card-grid three">
+    <a class="feature-card" href="{{ '/research/' | relative_url }}#navigation">
+      <span class="card-index">01</span>
+      <h3>Robot Navigation</h3>
+      <p>Localization, path planning, navigation stacks, and robust motion in constrained environments.</p>
+    </a>
+    <a class="feature-card" href="{{ '/research/' | relative_url }}#control">
+      <span class="card-index">02</span>
+      <h3>Motion & Control</h3>
+      <p>Planning-control integration, system constraints, state estimation, and stable execution.</p>
+    </a>
+    <a class="feature-card" href="{{ '/research/' | relative_url }}#ai">
+      <span class="card-index">03</span>
+      <h3>Autonomous Intelligence</h3>
+      <p>Learning-based prediction and decision making for autonomous robotic systems.</p>
+    </a>
+  </div>
+</section>
+
+<section class="section container">
+  <div class="section-heading">
+    <div>
+      <p class="eyebrow">Work</p>
+      <h2>Featured projects</h2>
+    </div>
+    <a class="text-link" href="{{ '/projects/' | relative_url }}">All projects →</a>
+  </div>
+  <div class="project-list">
+    <a class="project-row" href="{{ '/projects/' | relative_url }}">
+      <span class="project-number">01</span>
+      <div><h3>Mobile Robot Navigation</h3><p>Research platform · Planning · Localization · Control</p></div>
+      <span class="arrow">↗</span>
+    </a>
+    <a class="project-row" href="{{ '/projects/' | relative_url }}">
+      <span class="project-number">02</span>
+      <div><h3>Autonomous Driving AI</h3><p>Trajectory prediction · Motion forecasting · Deep learning</p></div>
+      <span class="arrow">↗</span>
+    </a>
+    <a class="project-row" href="{{ '/projects/' | relative_url }}">
+      <span class="project-number">03</span>
+      <div><h3>Robotics Experiments</h3><p>ROS 2 · Sensors · Simulation · Real-world validation</p></div>
+      <span class="arrow">↗</span>
+    </a>
+  </div>
+</section>
+
+<section class="section container">
+  <div class="section-heading">
+    <div>
+      <p class="eyebrow">Writing</p>
+      <h2>Recent notes</h2>
+    </div>
+    <a class="text-link" href="{{ '/notes/' | relative_url }}">Browse notes →</a>
+  </div>
+  <div class="notes-grid">
+    {% assign recent_posts = site.posts | slice: 0, 3 %}
+    {% for post in recent_posts %}
+    <a class="note-card" href="{{ post.url | relative_url }}">
+      <div class="note-meta">{{ post.date | date: "%Y.%m.%d" }} · {{ post.category | default: 'Note' }}</div>
+      <h3>{{ post.title }}</h3>
+      <p>{{ post.description }}</p>
+    </a>
+    {% endfor %}
+  </div>
+</section>

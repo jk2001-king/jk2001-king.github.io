@@ -1,0 +1,14 @@
+<footer class="site-footer">
+  <div class="container footer-grid">
+    <div>
+      <strong>{{ site.author.name }}</strong>
+      <p>{{ site.author.tagline }}</p>
+    </div>
+    <div class="footer-links">
+      {% if site.author.github != "" %}<a href="https://github.com/{{ site.author.github }}">GitHub</a>{% endif %}
+      {% if site.author.linkedin != "" %}<a href="{{ site.author.linkedin }}">LinkedIn</a>{% endif %}
+      {% if site.author.scholar != "" %}<a href="{{ site.author.scholar }}">Google Scholar</a>{% endif %}
+      {% if site.author.email != "" %}<a href="mailto:{{ site.author.email }}">Email</a>{% endif %}
+    </div>
+  </div>
+</footer>

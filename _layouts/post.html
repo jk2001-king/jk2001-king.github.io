@@ -1,0 +1,12 @@
+---
+layout: default
+---
+<article class="container narrow post">
+  <header class="post-header">
+    <a class="back-link" href="{{ '/notes/' | relative_url }}">← Notes</a>
+    <p class="eyebrow">{{ page.category | default: 'Note' }}</p>
+    <h1>{{ page.title }}</h1>
+    <div class="post-meta">{{ page.date | date: "%B %-d, %Y" }}{% if page.reading_time %} · {{ page.reading_time }}{% endif %}</div>
+  </header>
+  <div class="prose">{{ content }}</div>
+</article>
