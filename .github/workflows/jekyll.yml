@@ -1,15 +1,15 @@
 name: Deploy Jekyll site to Pages
-
 on:
   push:
     branches: ["main"]
   workflow_dispatch:
+  schedule:
+    - cron: '17 * * * *'
 
 permissions:
   contents: read
   pages: write
   id-token: write
-
 concurrency:
   group: "pages"
   cancel-in-progress: false
@@ -17,19 +17,53 @@ concurrency:
 jobs:
   build:
     runs-on: ubuntu-latest
+    outputs:
+      should_deploy: ${{ steps.content.outputs.should_deploy }}
     steps:
       - name: Checkout
         uses: actions/checkout@v4
+      - name: Prepare portfolio content
+        id: content
+        env:
+          NOTION_TOKEN: ${{ secrets.NOTION_TOKEN }}
+          NOTION_DATA_SOURCE_ID: ${{ secrets.NOTION_DATA_SOURCE_ID }}
+          EVENT_NAME: ${{ github.event_name }}
+        run: |
+          set -e
+          if [ -n "$NOTION_TOKEN" ] && [ -n "$NOTION_DATA_SOURCE_ID" ]; then
+            python3 manage_portfolio.py --sync
+          elif [ -n "$NOTION_TOKEN" ] || [ -n "$NOTION_DATA_SOURCE_ID" ]; then
+            echo "::error::Both Notion secrets must be configured."
+            exit 1
+          elif [ "$EVENT_NAME" = schedule ]; then
+            echo "Notion integration not configured; skipping scheduled deployment."
+            echo "should_deploy=false" >> "$GITHUB_OUTPUT"
+            exit 0
+          else
+            python3 manage_portfolio.py
+          fi
+          if [ "$EVENT_NAME" = schedule ]; then
+            if curl -fsSL --max-time 20 "https://jk2001-king.github.io/portfolio-data.json?check=${GITHUB_RUN_ID}" -o /tmp/live-portfolio.json && cmp -s /tmp/live-portfolio.json portfolio-data.json; then
+              echo "Published content unchanged."
+              echo "should_deploy=false" >> "$GITHUB_OUTPUT"
+              exit 0
+            fi
+          fi
+          echo "should_deploy=true" >> "$GITHUB_OUTPUT"
       - name: Setup Pages
+        if: steps.content.outputs.should_deploy == 'true'
         uses: actions/configure-pages@v5
       - name: Build with Jekyll
+        if: steps.content.outputs.should_deploy == 'true'
         uses: actions/jekyll-build-pages@v1
         with:
           source: ./
           destination: ./_site
       - name: Upload artifact
+        if: steps.content.outputs.should_deploy == 'true'
         uses: actions/upload-pages-artifact@v3
   deploy:
+    if: needs.build.outputs.should_deploy == 'true'
     environment:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
