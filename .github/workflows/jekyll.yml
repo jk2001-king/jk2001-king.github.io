@@ -31,15 +31,17 @@ jobs:
         run: |
           set -e
           if [ -n "$NOTION_TOKEN" ] && [ -n "$NOTION_DATA_SOURCE_ID" ]; then
+            echo "Syncing published records from Notion."
             python3 manage_portfolio.py --sync
-          elif [ -n "$NOTION_TOKEN" ] || [ -n "$NOTION_DATA_SOURCE_ID" ]; then
-            echo "::error::Both Notion secrets must be configured."
+          elif [ -n "$NOTION_TOKEN" ]; then
+            echo "::error::Notion data source ID is missing. Configure NOTION_DATA_SOURCE_ID."
             exit 1
           elif [ "$EVENT_NAME" = schedule ]; then
-            echo "Notion integration not configured; skipping scheduled deployment."
+            echo "Notion token not configured; skipping scheduled deployment."
             echo "should_deploy=false" >> "$GITHUB_OUTPUT"
             exit 0
           else
+            echo "Notion token not configured; rendering public repository seed."
             python3 manage_portfolio.py
           fi
           if [ "$EVENT_NAME" = schedule ]; then
