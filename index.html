@@ -5,45 +5,15 @@ title_ko: 홈
 ---
 <div class="home-v3 lang-en">
   <section class="opening-frame">
-    <div class="opening-meta">
-      <span>JUNGGEUN PARK</span>
-      <span>SEOUL / 2026</span>
-      <span>MOBILE ROBOTICS</span>
-    </div>
-    <div class="opening-statement">
-      <p class="micro-label">FIELD / ROBOTICS</p>
-      <h1>I work on robots<br>that need to move<br><em>in the real world.</em></h1>
-    </div>
-    <div class="opening-side">
-      <p>Navigation, motion planning, control, state estimation, and learning-based autonomous systems.</p>
-      <a href="#current-work">CURRENT WORK ↓</a>
-    </div>
-    <div class="opening-coordinate" aria-hidden="true">
-      <span>x</span><i></i><span>y</span><i></i><span>ψ</span>
-    </div>
-  </section>
-
-  <section id="current-work" class="chapter current-work">
-    <aside class="chapter-rail">
-      <span>01</span>
-      <small>CURRENT QUESTION</small>
-    </aside>
-    <div class="chapter-body current-grid">
-      <div class="current-copy">
-        <p class="micro-label">MAIN RESEARCH / ACTIVE</p>
-        <h2>What makes the <em>first motion</em> of a mobile robot stable?</h2>
-        <p class="big-copy">I am studying initial path execution on a platform with two steer-drive modules and four passive casters — where steering state, caster alignment, direction, and timing can decide whether a planned path is actually executable.</p>
-        <div class="question-strip">
-          <span>INITIAL STATE</span>
-          <b>→</b>
-          <span>FEASIBLE MOTION</span>
-          <b>→</b>
-          <span>STABLE EXECUTION</span>
-        </div>
-      </div>
-
-      <figure class="platform-figure">
-        <figcaption>PLATFORM / TOP VIEW / CONCEPT</figcaption>
+  <div class="opening-meta"><span>JUNGGEUN PARK</span><span>HANYANG UNIVERSITY · SEOUL</span><span>MOBILE ROBOTICS</span></div>
+  <div class="opening-statement">
+    <p class="micro-label">NAVIGATION · CONTROL · ROBOT LEARNING</p>
+    <h1>I work on robots<br>that need to move<br><em>in the real world.</em></h1>
+    <div class="hero-identity"><strong>Junggeun Park</strong><p>M.S. Student in Electrical Engineering<br>Intelligent Systems and Control Laboratory</p></div>
+    <div class="hero-links"><a class="primary-link" href="#current-work">CURRENT WORK <span>↓</span></a><a class="secondary-link" href="{{ '/about/' | relative_url }}">ABOUT ME <span>↗</span></a></div>
+  </div>
+  <figure class="platform-figure hero-figure">
+        <figcaption><span>MOBILE PLATFORM · CONCEPT</span><span>TOP VIEW</span></figcaption>
         <svg viewBox="0 0 620 430" role="img" aria-label="Conceptual top view of a dual steer-drive mobile platform with four passive casters">
           <g class="schematic-grid">
             <path d="M40 85H580M40 215H580M40 345H580M110 35V395M310 35V395M510 35V395"/>
@@ -70,8 +40,30 @@ title_ko: 홈
         </svg>
         <div class="figure-legend"><span>δ steering</span><span>φ caster</span><span>κ curvature</span><span>σ direction</span></div>
       </figure>
+  <div class="opening-coordinate"><span>RESEARCH INTERESTS</span><i></i><span>Mobile Robotics · State Estimation · World Models</span></div>
+</section>
+<section id="current-work" class="chapter current-work">
+  <aside class="chapter-rail"><span>01</span><small>CURRENT QUESTION</small></aside>
+  <div class="chapter-body current-grid">
+    <div class="current-copy">
+      <p class="micro-label">ONGOING · INTERNAL WORLD MODEL</p>
+      <h2>How can robots reason about their own <em>execution</em>?</h2>
+      <p class="big-copy">My current research explores how a mobile robot can infer hidden execution states from its command and observation history, and predict how delay and uncertainty may affect future motion.</p>
+      <a class="plain-link" href="{{ '/projects/' | relative_url }}#internal-world-model">EXPLORE THE RESEARCH ↗</a>
     </div>
-  </section>
+    <figure class="execution-figure">
+      <figcaption>INTERNAL WORLD MODEL · RESEARCH CONCEPT</figcaption>
+      <div class="execution-diagram">
+        <div class="execution-node"><span>INPUT</span><strong>Commands + observations</strong><small>Time history of action and response</small></div>
+        <div class="execution-arrow" aria-hidden="true">↓</div>
+        <div class="execution-node execution-core"><span>INTERNAL STATE</span><strong>Latent execution state</strong><small>Delay · physical uncertainty</small></div>
+        <div class="execution-arrow" aria-hidden="true">↓</div>
+        <div class="execution-node"><span>OUTPUT</span><strong>Future response + confidence</strong><small>Goal execution feasibility prediction</small></div>
+      </div>
+      <p>Conceptual workflow; not an experimental result.</p>
+    </figure>
+  </div>
+</section>
 
   <section class="chapter method-chapter">
     <aside class="chapter-rail"><span>02</span><small>WORKING METHOD</small></aside>
@@ -98,18 +90,13 @@ title_ko: 홈
         <a href="{{ '/projects/' | relative_url }}">OPEN FULL WORK INDEX ↗</a>
       </div>
       <div class="work-lines">
-        <a href="{{ '/projects/' | relative_url }}#patient-transfer">
-          <span class="work-year">2026—</span><strong>Patient-transfer mobile platform</strong><small>Navigation / Control / Casters</small><i>↗</i>
-        </a>
-        <a href="{{ '/projects/' | relative_url }}#prediction">
-          <span class="work-year">2026</span><strong>Autonomous-driving trajectory prediction</strong><small>AI / Motion Forecasting</small><i>↗</i>
-        </a>
-        <a href="{{ '/projects/' | relative_url }}#navigation-stack">
-          <span class="work-year">2026</span><strong>3D LiDAR navigation stack</strong><small>GLIM / FAST-LIO2 / Nav2</small><i>↗</i>
-        </a>
-        <a href="{{ '/projects/' | relative_url }}#robot-systems">
-          <span class="work-year">LAB</span><strong>Robot systems & embedded integration</strong><small>ROS / CAN / Sensors</small><i>↗</i>
-        </a>
+        <a href="{{ '/projects/' | relative_url }}#internal-world-model"><span class="work-year">2026—</span><strong>Internal World Model · execution uncertainty</strong><small>World Models / Control</small><i>↗</i></a>
+        <a href="{{ '/projects/' | relative_url }}#patient-transfer"><span class="work-year">2026</span><strong>Patient-transfer robot · planning & control</strong><small>Navigation / Control / Casters</small><i>↗</i></a>
+        <a href="{{ '/projects/' | relative_url }}#initial-motion"><span class="work-year">2026</span><strong>Initial motion control for mobility platforms</strong><small>CICS 2026 / Control</small><i>↗</i></a>
+        <a href="{{ '/projects/' | relative_url }}#prediction"><span class="work-year">2026</span><strong>Autonomous-driving trajectory prediction</strong><small>AI / Motion Forecasting</small><i>↗</i></a>
+        <a href="{{ '/projects/' | relative_url }}#navigation-stack"><span class="work-year">2026</span><strong>3D LiDAR navigation stack</strong><small>GLIM / FAST-LIO2 / Nav2</small><i>↗</i></a>
+        <a href="{{ '/projects/' | relative_url }}#gripper"><span class="work-year">2026</span><strong>Hyundai Mobis Robotics Competition</strong><small>Mechanism / Gripper</small><i>↗</i></a>
+        <a href="{{ '/projects/' | relative_url }}#robot-systems"><span class="work-year">LAB</span><strong>Robot systems & embedded integration</strong><small>ROS / CAN / Sensors</small><i>↗</i></a>
       </div>
     </div>
   </section>
@@ -133,8 +120,7 @@ title_ko: 홈
   </section>
 
   <section class="closing-frame">
-    <p class="micro-label">PERSONAL RESEARCH SPACE</p>
-    <h2>The site will change<br>as the robots do.</h2>
+    <h2>Research in motion.</h2>
     <div>
       <a href="{{ '/about/' | relative_url }}">ME ↗</a>
       <a href="{{ '/projects/' | relative_url }}">WORK ↗</a>
@@ -145,45 +131,15 @@ title_ko: 홈
 
 <div class="home-v3 lang-ko">
   <section class="opening-frame">
-    <div class="opening-meta">
-      <span>JUNGGEUN PARK</span>
-      <span>SEOUL / 2026</span>
-      <span>모바일 로보틱스</span>
-    </div>
-    <div class="opening-statement">
-      <p class="micro-label">FIELD / ROBOTICS</p>
-      <h1>현실에서<br>제대로 움직이는<br><em>로봇을 연구합니다.</em></h1>
-    </div>
-    <div class="opening-side">
-      <p>내비게이션, 모션 플래닝, 제어, 상태 추정, 그리고 학습 기반 자율 시스템을 다룹니다.</p>
-      <a href="#current-work-ko">현재 연구 ↓</a>
-    </div>
-    <div class="opening-coordinate" aria-hidden="true">
-      <span>x</span><i></i><span>y</span><i></i><span>ψ</span>
-    </div>
-  </section>
-
-  <section id="current-work-ko" class="chapter current-work">
-    <aside class="chapter-rail">
-      <span>01</span>
-      <small>현재의 질문</small>
-    </aside>
-    <div class="chapter-body current-grid">
-      <div class="current-copy">
-        <p class="micro-label">MAIN RESEARCH / ACTIVE</p>
-        <h2>모바일 로봇의 <em>첫 움직임</em>을 안정적으로 만드는 것은 무엇일까?</h2>
-        <p class="big-copy">두 개의 steer-drive 모듈과 네 개의 passive caster를 갖는 플랫폼에서 초기 경로 실행을 연구하고 있습니다. 조향 상태, caster 정렬, 주행 방향, 조향과 구동의 타이밍에 따라 계획된 경로의 시작 구간이 실제로 실행 가능한지가 달라질 수 있습니다.</p>
-        <div class="question-strip">
-          <span>초기 상태</span>
-          <b>→</b>
-          <span>실행 가능한 움직임</span>
-          <b>→</b>
-          <span>안정적인 경로 실행</span>
-        </div>
-      </div>
-
-      <figure class="platform-figure">
-        <figcaption>PLATFORM / TOP VIEW / CONCEPT</figcaption>
+  <div class="opening-meta"><span>박정근 · 연구자</span><span>한양대학교 · 서울</span><span>이동로봇 연구</span></div>
+  <div class="opening-statement">
+    <p class="micro-label">내비게이션 · 제어 · 로봇 학습</p>
+    <h1>현실에서<br>제대로 움직이는<br><em>로봇을 연구합니다.</em></h1>
+    <div class="hero-identity"><strong>박정근</strong><p>한양대학교 전기공학과 석사과정<br>지능형시스템제어 연구실</p></div>
+    <div class="hero-links"><a class="primary-link" href="#current-work-ko">현재 연구 <span>↓</span></a><a class="secondary-link" href="{{ '/about/' | relative_url }}">연구자 소개 <span>↗</span></a></div>
+  </div>
+  <figure class="platform-figure hero-figure">
+        <figcaption><span>이동 로봇 · 개념도</span><span>TOP VIEW</span></figcaption>
         <svg viewBox="0 0 620 430" role="img" aria-label="두 개의 steer-drive 모듈과 네 개의 passive caster를 갖는 모바일 플랫폼 개념도">
           <g class="schematic-grid">
             <path d="M40 85H580M40 215H580M40 345H580M110 35V395M310 35V395M510 35V395"/>
@@ -208,10 +164,32 @@ title_ko: 홈
             <text x="424" y="250">REFERENCE PATH</text>
           </g>
         </svg>
-        <div class="figure-legend"><span>δ 조향각</span><span>φ caster 각도</span><span>κ 곡률</span><span>σ 주행 방향</span></div>
+        <div class="figure-legend"><span>δ 조향</span><span>φ 캐스터</span><span>κ 곡률</span><span>σ 방향</span></div>
       </figure>
+  <div class="opening-coordinate"><span>관심 분야</span><i></i><span>이동로봇 · 상태 추정 · World Models</span></div>
+</section>
+<section id="current-work-ko" class="chapter current-work">
+  <aside class="chapter-rail"><span>01</span><small>현재 연구</small></aside>
+  <div class="chapter-body current-grid">
+    <div class="current-copy">
+      <p class="micro-label">진행 중 · Internal World Model</p>
+      <h2>계획과 실제 <em>실행</em> 사이의 간극을 어떻게 줄일까?</h2>
+      <p class="big-copy">이동로봇의 명령과 관측 이력을 바탕으로 직접 관측하기 어려운 실행 상태를 추정하고, 지연과 불확실성이 미래 응답에 미치는 영향을 예측하는 연구를 진행하고 있습니다.</p>
+      <a class="plain-link" href="{{ '/projects/' | relative_url }}#internal-world-model-ko">연구 방향 자세히 보기 ↗</a>
     </div>
-  </section>
+    <figure class="execution-figure">
+      <figcaption>Internal World Model · 연구 개념</figcaption>
+      <div class="execution-diagram">
+        <div class="execution-node"><span>입력</span><strong>명령 + 관측 이력</strong><small>행동과 응답의 시간적 관계</small></div>
+        <div class="execution-arrow" aria-hidden="true">↓</div>
+        <div class="execution-node execution-core"><span>내부 상태</span><strong>잠재 실행 상태</strong><small>지연 · 물리적 불확실성</small></div>
+        <div class="execution-arrow" aria-hidden="true">↓</div>
+        <div class="execution-node"><span>출력</span><strong>미래 응답 + 신뢰도</strong><small>목표 실행 가능성 예측</small></div>
+      </div>
+      <p>개념도이며 검증된 결과를 의미하지 않습니다.</p>
+    </figure>
+  </div>
+</section>
 
   <section class="chapter method-chapter">
     <aside class="chapter-rail"><span>02</span><small>연구 방식</small></aside>
@@ -238,18 +216,13 @@ title_ko: 홈
         <a href="{{ '/projects/' | relative_url }}">전체 작업 보기 ↗</a>
       </div>
       <div class="work-lines">
-        <a href="{{ '/projects/' | relative_url }}#patient-transfer">
-          <span class="work-year">2026—</span><strong>환자 이송 모바일 플랫폼</strong><small>Navigation / Control / Casters</small><i>↗</i>
-        </a>
-        <a href="{{ '/projects/' | relative_url }}#prediction">
-          <span class="work-year">2026</span><strong>자율주행 궤적 예측</strong><small>AI / Motion Forecasting</small><i>↗</i>
-        </a>
-        <a href="{{ '/projects/' | relative_url }}#navigation-stack">
-          <span class="work-year">2026</span><strong>3D LiDAR 기반 내비게이션 스택</strong><small>GLIM / FAST-LIO2 / Nav2</small><i>↗</i>
-        </a>
-        <a href="{{ '/projects/' | relative_url }}#robot-systems">
-          <span class="work-year">LAB</span><strong>로봇 시스템 및 임베디드 통합</strong><small>ROS / CAN / Sensors</small><i>↗</i>
-        </a>
+        <a href="{{ '/projects/' | relative_url }}#internal-world-model-ko"><span class="work-year">진행 중</span><strong>Internal World Model · 실행 불확실성</strong><small>World Models / Control</small><i>↗</i></a>
+        <a href="{{ '/projects/' | relative_url }}#patient-transfer-ko"><span class="work-year">2026</span><strong>환자이승로봇 · 경로계획 및 제어</strong><small>Navigation / Control / Casters</small><i>↗</i></a>
+        <a href="{{ '/projects/' | relative_url }}#initial-motion-ko"><span class="work-year">2026</span><strong>이동보조 플랫폼 초기 구동 제어</strong><small>CICS 2026 / Control</small><i>↗</i></a>
+        <a href="{{ '/projects/' | relative_url }}#prediction-ko"><span class="work-year">2026</span><strong>자율주행 궤적 예측</strong><small>AI / Motion Forecasting</small><i>↗</i></a>
+        <a href="{{ '/projects/' | relative_url }}#navigation-stack-ko"><span class="work-year">2026</span><strong>3D LiDAR 기반 내비게이션</strong><small>GLIM / FAST-LIO2 / Nav2</small><i>↗</i></a>
+        <a href="{{ '/projects/' | relative_url }}#gripper-ko"><span class="work-year">2026</span><strong>현대모비스 로보틱스 경진대회</strong><small>Mechanism / Gripper</small><i>↗</i></a>
+        <a href="{{ '/projects/' | relative_url }}#robot-systems-ko"><span class="work-year">기존</span><strong>로봇 시스템 및 임베디드 통합</strong><small>ROS / CAN / Sensors</small><i>↗</i></a>
       </div>
     </div>
   </section>
@@ -273,8 +246,7 @@ title_ko: 홈
   </section>
 
   <section class="closing-frame">
-    <p class="micro-label">PERSONAL RESEARCH SPACE</p>
-    <h2>로봇이 바뀌는 만큼<br>이 공간도 함께 바뀝니다.</h2>
+    <h2>연구를 이어갑니다.</h2>
     <div>
       <a href="{{ '/about/' | relative_url }}">소개 ↗</a>
       <a href="{{ '/projects/' | relative_url }}">연구와 작업 ↗</a>
@@ -282,3 +254,4 @@ title_ko: 홈
     </div>
   </section>
 </div>
+

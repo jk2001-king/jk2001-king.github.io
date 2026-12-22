@@ -1,4 +1,4 @@
-# jk2001-king.github.io — Personal Research Space v3
+# jk2001-king.github.io — Personal Research Space · V3 Blueprint
 
 A Jekyll/GitHub Pages site for Junggeun Park.
 
@@ -19,7 +19,7 @@ Navigation is opened through a full-screen `INDEX` overlay rather than a permane
 - `index.html` — homepage narrative
 - `_includes/header.html` — minimal identity bar + INDEX overlay
 - `assets/css/style.css` — complete visual system
-- `assets/js/main.js` — theme, INDEX overlay, notebook filtering
+- `assets/js/main.js` — theme, bilingual switching, INDEX overlay, notebook filtering
 - `about.md` — Me
 - `projects.md` — Work
 - `publications.md` — Papers
@@ -37,3 +37,8 @@ git push
 ```
 
 GitHub Actions will rebuild the Pages site automatically.
+
+## Latest update · 2026-12-22
+
+V3 Blueprint refresh with bilingual profile, project index, publication statuses, and web CV. Asset URLs are versioned in `_layouts/default.html` to avoid stale browser caches. The public website contains only high-level project descriptions; unpublished manuscripts and underlying experiment data are not included.
+
