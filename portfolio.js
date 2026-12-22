@@ -10,7 +10,7 @@
     const nav = document.createElement('nav');
     nav.className = 'pf-direct-nav';
     nav.setAttribute('aria-label', 'Site navigation');
-    const entries = [['/','Home','홈'],['/about/','Me','소개'],['/projects/','Work','프로젝트'],['/publications/','Papers','논문'],['/notes/','Notebook','연구 노트'],['/cv/','CV','이력']];
+    const entries = [['/','Home','홈'],['/research/','Research','연구'],['/projects/','Projects','프로젝트'],['/publications/','Papers','논문'],['/notes/','Notes','연구 노트'],['/updates/','Updates','소식']];
     for (const [href,en,ko] of entries) {
       const link = document.createElement('a');
       link.href = href;

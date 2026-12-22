@@ -9,7 +9,7 @@ author:
   name: Junggeun Park
   initials: JGP
   tagline: Mobile Robotics · Control · World Models
-  intro: Researching robotic systems that have to move reliably in the real world.
+  intro: Mobile robot navigation, control and predictive models.
   email: ""
   github: jk2001-king
   linkedin: ""
@@ -20,15 +20,15 @@ navigation:
     title_ko: 소개
     code: "01"
     url: /about/
-  - title: Work
-    title_ko: 연구와 작업
+  - title: Projects
+    title_ko: 프로젝트
     code: "02"
     url: /projects/
   - title: Papers
     title_ko: 논문
     code: "03"
     url: /publications/
-  - title: Notebook
+  - title: Notes
     title_ko: 연구 노트
     code: "04"
     url: /notes/
@@ -36,6 +36,15 @@ navigation:
     title_ko: 이력
     code: "05"
     url: /cv/
+
+  - title: Research
+    title_ko: 연구 분야
+    code: "06"
+    url: /research/
+  - title: Updates
+    title_ko: 소식
+    code: "07"
+    url: /updates/
 
 markdown: kramdown
 permalink: /notes/:year/:month/:day/:title/
@@ -45,4 +54,6 @@ exclude:
   - Gemfile.lock
   - README.md
   - vendor
+  - manage_portfolio.py
+  - PORTFOLIO-CMS.md
 
