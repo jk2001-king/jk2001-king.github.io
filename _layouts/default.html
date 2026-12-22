@@ -1,12 +1,12 @@
 <!doctype html>
-<html lang="{{ site.lang | default: 'en' }}" data-lang="en">
+<html lang="{{ site.lang | default: 'en' }}" data-lang="en" data-site-version="2026.12.22">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#f2f0e9">
+  <meta name="theme-color" content="#e9eef4">
   <title>{% if page.title %}{{ page.title }} · {% endif %}{{ site.title }}</title>
   <meta name="description" content="{{ page.description | default: site.description | escape }}">
-  <link rel="stylesheet" href="{{ '/assets/css/style.css' | relative_url }}">
+  <link rel="stylesheet" href="{{ '/assets/css/style.css' | relative_url }}?v=20261222-1">
   <script>
     (function () {
       var savedTheme = localStorage.getItem('theme');
@@ -23,6 +23,7 @@
   {% include header.html %}
   <main>{{ content }}</main>
   {% include footer.html %}
-  <script src="{{ '/assets/js/main.js' | relative_url }}"></script>
+  <script src="{{ '/assets/js/main.js' | relative_url }}?v=20261222-1"></script>
 </body>
 </html>
+

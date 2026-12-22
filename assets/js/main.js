@@ -4,6 +4,17 @@ const languageToggle = document.getElementById('language-toggle');
 const indexToggle = document.getElementById('index-toggle');
 const siteIndex = document.getElementById('site-index');
 
+function syncAnchor(lang) {
+  const id = decodeURIComponent(location.hash.slice(1));
+  if (!id) return;
+  const base = id.replace(/-ko$/, '');
+  const candidate = lang === 'ko' ? base + '-ko' : base;
+  if (id !== candidate && document.getElementById(candidate)) {
+    history.replaceState(null, '', '#' + candidate);
+    requestAnimationFrame(() => document.getElementById(candidate)?.scrollIntoView());
+  }
+}
+
 function applyLanguage(lang) {
   const next = lang === 'ko' ? 'ko' : 'en';
   root.dataset.lang = next;
@@ -16,6 +27,7 @@ function applyLanguage(lang) {
   if (languageToggle) {
     languageToggle.setAttribute('aria-label', next === 'en' ? '한국어로 전환' : 'Switch to English');
   }
+  syncAnchor(next);
 }
 
 function closeIndex() {
@@ -36,6 +48,7 @@ if (languageToggle) {
 }
 
 if (themeToggle) {
+  themeToggle.setAttribute('aria-pressed', String(root.dataset.theme === 'dark'));
   themeToggle.addEventListener('click', () => {
     const dark = root.dataset.theme === 'dark';
     if (dark) {
@@ -45,6 +58,7 @@ if (themeToggle) {
       root.dataset.theme = 'dark';
       localStorage.setItem('theme', 'dark');
     }
+    themeToggle.setAttribute('aria-pressed', String(root.dataset.theme === 'dark'));
   });
 }
 
@@ -69,12 +83,17 @@ if (indexToggle && siteIndex) {
 }
 
 document.querySelectorAll('.filter').forEach((button) => {
+  button.setAttribute('aria-pressed', String(button.classList.contains('active')));
   button.addEventListener('click', () => {
-    document.querySelectorAll('.filter').forEach((item) => item.classList.remove('active'));
-    button.classList.add('active');
     const filter = button.dataset.filter;
+    document.querySelectorAll('.filter').forEach((item) => {
+      const active = item.dataset.filter === filter;
+      item.classList.toggle('active', active);
+      item.setAttribute('aria-pressed', String(active));
+    });
     document.querySelectorAll('.note-list-item').forEach((item) => {
       item.hidden = filter !== 'all' && item.dataset.category !== filter;
     });
   });
 });
+
